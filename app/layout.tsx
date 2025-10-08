@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   description: "Traccia i tuoi allenamenti offline con un'interfaccia iOS-style",
   generator: "Next.js",
   manifest: "/manifest.json",
+  themeColor: "#1C1C1E",
   keywords: ["fitness", "gym", "workout", "tracker", "pwa", "offline"],
   authors: [{ name: "GymTracker" }],
   icons: [
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#4F46E5",
+  themeColor: "#1C1C1E",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -41,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="it" suppressHydrationWarning>
+    <html lang="it" className="dark" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

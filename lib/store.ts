@@ -160,7 +160,7 @@ export const usePreferencesStore = create<PreferencesState & PreferencesActions>
   persist(
     (set) => ({
       // Initial state
-      theme: "system",
+      theme: "dark",
       weightUnit: "kg",
       timeFormat: "sec",
       autoAdvance: true,
