@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "pnpm": "^10.18.1"
+  },
+  "_npx": {
+    "packages": [
+      "pnpm"
+    ]
+  }
+}

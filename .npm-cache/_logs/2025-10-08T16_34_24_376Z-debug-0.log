@@ -1,0 +1,42 @@
+0 verbose cli /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@11.6.0
+2 info using node@v22.14.0
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/davidegiuliano/Documents/gymtracker-pwa-updated/.npmrc
+5 silly config load:file:/Users/davidegiuliano/.npmrc
+6 silly config load:file:/usr/local/etc/npmrc
+7 verbose title npm exec pnpm --version
+8 verbose argv "exec" "--" "pnpm" "--version"
+9 verbose logfile logs-max:10 dir:/Users/davidegiuliano/Documents/gymtracker-pwa-updated/.npm-cache/_logs/2025-10-08T16_34_24_376Z-
+10 verbose logfile /Users/davidegiuliano/Documents/gymtracker-pwa-updated/.npm-cache/_logs/2025-10-08T16_34_24_376Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 http fetch GET 200 https://registry.npmjs.org/pnpm 241ms (cache miss)
+14 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+15 http fetch GET 200 https://registry.npmjs.org/npm 300ms
+16 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+17 warn exec The following package was not found and will be installed: pnpm@10.18.1
+18 silly idealTree buildDeps
+19 silly fetch manifest pnpm@10.18.1
+20 silly packumentCache full:https://registry.npmjs.org/pnpm cache-miss
+21 http fetch GET 200 https://registry.npmjs.org/pnpm 140ms (cache miss)
+22 silly packumentCache full:https://registry.npmjs.org/pnpm set size:undefined disposed:false
+23 silly placeDep ROOT pnpm@10.18.1 OK for:  want: 10.18.1
+24 silly reify moves {}
+25 silly audit bulk request { pnpm: [ '10.18.1' ] }
+26 http cache pnpm@https://registry.npmjs.org/pnpm/-/pnpm-10.18.1.tgz 0ms (cache hit)
+27 silly tarball no local data for pnpm@https://registry.npmjs.org/pnpm/-/pnpm-10.18.1.tgz. Extracting by manifest.
+28 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 245ms
+29 silly audit report {}
+30 http fetch GET 200 https://registry.npmjs.org/pnpm/-/pnpm-10.18.1.tgz 341ms (cache miss)
+31 verbose cwd /Users/davidegiuliano/Documents/gymtracker-pwa-updated
+32 verbose os Darwin 24.6.0
+33 verbose node v22.14.0
+34 verbose npm  v11.6.0
+35 notice
+35 notice New patch version of npm available! 11.6.0 -> 11.6.1
+35 notice Changelog: https://github.com/npm/cli/releases/tag/v11.6.1
+35 notice To update run: npm install -g npm@11.6.1
+35 notice  { force: true, [Symbol(proc-log.meta)]: true }
+36 verbose exit 0
+37 info ok
