@@ -49,6 +49,10 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
       <body className={`${inter.variable} ${GeistMono.variable} font-sans`}>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[env(safe-area-inset-top)] bg-[#1C1C1E]"
+        />
         <Suspense fallback={<div>Loading...</div>}>
           <ClientProviders>
             {children}
