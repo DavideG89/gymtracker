@@ -23,11 +23,11 @@ export function RoutineCard({ routine, onEdit, onDelete }: RoutineCardProps) {
   const duration = calculateRoutineDuration(routine.items, exercises)
 
   return (
-    <Card className="border-gray-700 bg-[#2C2C2E] p-5 transition-all hover:border-gray-600">
-      <div className="mb-4 flex items-start justify-between">
+    <Card className="border-gray-700 bg-[#2C2C2E] p-4 transition-all hover:border-gray-600 sm:p-5">
+      <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h3 className="mb-2 text-xl font-bold text-white">{routine.name}</h3>
-          <div className="flex flex-wrap gap-2">
+          <h3 className="mb-2 text-lg font-bold text-white sm:text-xl">{routine.name}</h3>
+          <div className="flex flex-wrap gap-2 text-sm">
             <Badge variant="secondary" className="bg-[#0A84FF]/20 text-[#0A84FF]">
               {routine.items.length} esercizi
             </Badge>
@@ -40,12 +40,12 @@ export function RoutineCard({ routine, onEdit, onDelete }: RoutineCardProps) {
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex gap-1 sm:gap-2">
           <Button
             size="icon"
             variant="ghost"
             onClick={onEdit}
-            className="h-11 w-11 text-gray-300 hover:text-white"
+            className="h-10 w-10 text-gray-300 hover:text-white sm:h-11 sm:w-11"
             aria-label="Modifica routine"
           >
             <Pencil className="h-5 w-5" />
@@ -54,7 +54,7 @@ export function RoutineCard({ routine, onEdit, onDelete }: RoutineCardProps) {
             size="icon"
             variant="ghost"
             onClick={onDelete}
-            className="h-11 w-11 text-gray-300 hover:text-red-500"
+            className="h-10 w-10 text-gray-300 hover:text-red-500 sm:h-11 sm:w-11"
             aria-label="Elimina routine"
           >
             <Trash2 className="h-5 w-5" />
@@ -69,13 +69,13 @@ export function RoutineCard({ routine, onEdit, onDelete }: RoutineCardProps) {
           if (!exercise) return null
 
           return (
-            <div key={index} className="flex items-center gap-3 rounded-lg bg-[#1C1C1E] p-3">
+            <div key={index} className="flex items-center gap-3 rounded-xl bg-[#1C1C1E] p-3">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0A84FF]/20 text-sm font-semibold text-[#0A84FF]">
                 {index + 1}
               </div>
               <div className="flex-1">
-                <p className="font-medium text-white">{exercise.name}</p>
-                <div className="flex flex-wrap gap-2 text-xs text-gray-300">
+                <p className="text-sm font-medium text-white sm:text-base">{exercise.name}</p>
+                <div className="mt-1 flex flex-wrap gap-2 text-xs text-gray-300 sm:text-sm">
                   {exercise.unit === "kgxreps" ? (
                     <>
                       <span>

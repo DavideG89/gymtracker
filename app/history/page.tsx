@@ -26,35 +26,35 @@ export default function HistoryPage() {
 
   return (
     <div className="min-h-screen bg-[#1C1C1E] text-white">
-      <div className="mx-auto max-w-4xl px-4 py-6 pb-24">
+      <div className="safe-top mx-auto max-w-4xl px-3 pb-28 pt-6 sm:px-6">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="mb-2 text-4xl font-bold tracking-tight">Cronologia</h1>
-          <p className="text-lg text-gray-300">I tuoi allenamenti completati</p>
+        <div className="mb-8 space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Cronologia</h1>
+          <p className="text-base text-gray-300 sm:text-lg">I tuoi allenamenti completati</p>
         </div>
 
         {/* Stats */}
-        <div className="mb-6 grid gap-4 sm:grid-cols-2">
-          <Card className="border-gray-700 bg-[#2C2C2E] p-5">
+        <div className="mb-6 grid gap-3 sm:grid-cols-2">
+          <Card className="border-gray-700 bg-[#2C2C2E] p-4 sm:p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0A84FF]/20">
-                <Target className="h-6 w-6 text-[#0A84FF]" aria-hidden="true" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0A84FF]/20 sm:h-12 sm:w-12">
+                <Target className="h-5 w-5 text-[#0A84FF] sm:h-6 sm:w-6" aria-hidden="true" />
               </div>
               <div>
                 <p className="text-sm text-gray-300">Allenamenti totali</p>
-                <p className="text-3xl font-bold">{totalWorkouts}</p>
+                <p className="text-2xl font-bold sm:text-3xl">{totalWorkouts}</p>
               </div>
             </div>
           </Card>
 
-          <Card className="border-gray-700 bg-[#2C2C2E] p-5">
+          <Card className="border-gray-700 bg-[#2C2C2E] p-4 sm:p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#34C759]/20">
-                <History className="h-6 w-6 text-[#34C759]" aria-hidden="true" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#34C759]/20 sm:h-12 sm:w-12">
+                <History className="h-5 w-5 text-[#34C759] sm:h-6 sm:w-6" aria-hidden="true" />
               </div>
               <div>
                 <p className="text-sm text-gray-300">Serie completate</p>
-                <p className="text-3xl font-bold">{totalSets}</p>
+                <p className="text-2xl font-bold sm:text-3xl">{totalSets}</p>
               </div>
             </div>
           </Card>

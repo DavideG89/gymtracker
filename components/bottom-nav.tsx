@@ -51,7 +51,7 @@ export function BottomNav() {
       role="navigation"
       aria-label="Navigazione principale"
     >
-      <div className="mx-auto flex max-w-4xl items-center justify-around px-2 py-2">
+      <div className="mx-auto flex max-w-3xl items-center justify-around gap-1 px-3 py-3 sm:px-4">
         {links.map((link) => {
           const Icon = link.icon
           return (
@@ -59,8 +59,10 @@ export function BottomNav() {
               key={link.href}
               href={link.href}
               className={cn(
-                "flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-lg px-3 py-2 transition-colors",
-                link.isActive ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                "flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-xl px-3 py-2 transition-all",
+                link.isActive
+                  ? "bg-primary/10 text-primary"
+                  : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
               )}
               aria-label={link.label}
               aria-current={link.isActive ? "page" : undefined}

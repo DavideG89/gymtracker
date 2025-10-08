@@ -36,18 +36,18 @@ export default function RoutinesPage() {
 
   return (
     <div className="min-h-screen bg-[#1C1C1E] text-white">
-      <div className="mx-auto max-w-4xl px-4 py-6 pb-24">
+      <div className="safe-top mx-auto max-w-4xl px-3 pb-28 pt-6 sm:px-6">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="mb-2 text-4xl font-bold tracking-tight">Le Mie Routine</h1>
-          <p className="text-lg text-gray-300">Crea e gestisci i tuoi programmi di allenamento</p>
+        <div className="mb-8 space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Le Mie Routine</h1>
+          <p className="text-base text-gray-300 sm:text-lg">Crea e gestisci i tuoi programmi di allenamento</p>
         </div>
 
         {/* Add Button */}
         <div className="mb-6">
           <Dialog open={isBuilderOpen} onOpenChange={setIsBuilderOpen}>
             <DialogTrigger asChild>
-              <Button className="bg-[#0A84FF] hover:bg-[#0A84FF]/90">
+              <Button className="h-12 bg-[#0A84FF] hover:bg-[#0A84FF]/90 sm:h-[46px]">
                 <Plus className="mr-2 h-4 w-4" />
                 Nuova Routine
               </Button>
@@ -78,7 +78,7 @@ export default function RoutinesPage() {
             </div>
           </div>
         ) : (
-          <div className="grid gap-4">
+          <div className="grid gap-3">
             {routines.map((routine) => (
               <RoutineCard
                 key={routine.id}

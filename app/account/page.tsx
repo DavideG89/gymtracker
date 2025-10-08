@@ -109,13 +109,16 @@ export default function AccountPage() {
   const ThemeIcon = themeIcons[theme]
 
   return (
-    <div className="min-h-screen bg-background pb-24">
-      <div className="mx-auto max-w-2xl px-4 py-6">
-        <h1 className="mb-6">Impostazioni</h1>
+    <div className="min-h-screen bg-[#1C1C1E] text-white">
+      <div className="safe-top mx-auto max-w-2xl px-3 pb-28 pt-6 sm:px-6">
+        <div className="mb-6 space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Impostazioni</h1>
+          <p className="text-sm text-gray-300 sm:text-base">Personalizza l&apos;esperienza su tutti i tuoi dispositivi</p>
+        </div>
 
         {/* Profile Section */}
-        <Card className="mb-4 p-6">
-          <h2 className="mb-4">Profilo</h2>
+        <Card className="mb-4 border-gray-700 bg-[#2C2C2E] p-5 sm:p-6">
+          <h2 className="mb-4 text-lg font-semibold">Profilo</h2>
           <div className="space-y-4">
             <div>
               <Label htmlFor="nickname">Nickname</Label>
@@ -133,7 +136,7 @@ export default function AccountPage() {
             <div>
               <Label htmlFor="goal">Obiettivo</Label>
               <Select value={goal} onValueChange={(value: any) => setGoal(value)}>
-                <SelectTrigger id="goal" className="mt-1">
+                <SelectTrigger id="goal" className="mt-1 h-12 border-gray-700 bg-[#1c1c1e] text-white">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -148,7 +151,7 @@ export default function AccountPage() {
             <div>
               <Label htmlFor="days">Giorni a settimana</Label>
               <Select value={daysPerWeek.toString()} onValueChange={(value) => setDaysPerWeek(Number.parseInt(value))}>
-                <SelectTrigger id="days" className="mt-1">
+                <SelectTrigger id="days" className="mt-1 h-12 border-gray-700 bg-[#1c1c1e] text-white">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -164,13 +167,13 @@ export default function AccountPage() {
         </Card>
 
         {/* Appearance Section */}
-        <Card className="mb-4 p-6">
-          <h2 className="mb-4">Aspetto</h2>
+        <Card className="mb-4 border-gray-700 bg-[#2C2C2E] p-5 sm:p-6">
+          <h2 className="mb-4 text-lg font-semibold">Aspetto</h2>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <Label>Tema</Label>
-                <p className="text-sm text-muted-foreground">Scegli il tema dell'app</p>
+                <p className="text-sm text-gray-400">Scegli il tema dell&apos;app</p>
               </div>
               <div className="flex gap-2">
                 {(["light", "dark", "system"] as const).map((t) => {
@@ -182,7 +185,7 @@ export default function AccountPage() {
                       size="icon"
                       onClick={() => setTheme(t)}
                       aria-label={`Tema ${t}`}
-                      className="h-11 w-11"
+                      className={theme === t ? "h-11 w-11" : "h-11 w-11 border-gray-600 bg-transparent text-gray-300"}
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </Button>
@@ -194,16 +197,16 @@ export default function AccountPage() {
         </Card>
 
         {/* Units & Preferences Section */}
-        <Card className="mb-4 p-6">
-          <h2 className="mb-4">Unità e Preferenze</h2>
+        <Card className="mb-4 border-gray-700 bg-[#2C2C2E] p-5 sm:p-6">
+          <h2 className="mb-4 text-lg font-semibold">Unità e Preferenze</h2>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <Label htmlFor="weight-unit">Unità di peso</Label>
-                <p className="text-sm text-muted-foreground">Kg o Lb</p>
+                <p className="text-sm text-gray-400">Kg o Lb</p>
               </div>
               <Select value={weightUnit} onValueChange={(value: any) => setWeightUnit(value)}>
-                <SelectTrigger id="weight-unit" className="w-24">
+                <SelectTrigger id="weight-unit" className="h-12 w-24 border-gray-700 bg-[#1c1c1e] text-white">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -216,10 +219,10 @@ export default function AccountPage() {
             <div className="flex items-center justify-between">
               <div>
                 <Label htmlFor="time-format">Formato tempo</Label>
-                <p className="text-sm text-muted-foreground">Secondi o minuti</p>
+                <p className="text-sm text-gray-400">Secondi o minuti</p>
               </div>
               <Select value={timeFormat} onValueChange={(value: any) => setTimeFormat(value)}>
-                <SelectTrigger id="time-format" className="w-24">
+                <SelectTrigger id="time-format" className="h-12 w-24 border-gray-700 bg-[#1c1c1e] text-white">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -232,7 +235,7 @@ export default function AccountPage() {
             <div className="flex items-center justify-between">
               <div>
                 <Label htmlFor="auto-advance">Auto-avanzamento</Label>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-400">
                   Passa automaticamente al set successivo dopo il recupero
                 </p>
               </div>
@@ -242,7 +245,7 @@ export default function AccountPage() {
             <div className="flex items-center justify-between">
               <div>
                 <Label htmlFor="sounds">Suoni</Label>
-                <p className="text-sm text-muted-foreground">Abilita feedback sonori</p>
+                <p className="text-sm text-gray-400">Abilita feedback sonori</p>
               </div>
               <Switch id="sounds" checked={soundsEnabled} onCheckedChange={setSoundsEnabled} />
             </div>
@@ -250,7 +253,7 @@ export default function AccountPage() {
             <div className="flex items-center justify-between">
               <div>
                 <Label htmlFor="haptics">Feedback tattile</Label>
-                <p className="text-sm text-muted-foreground">Vibrazione su azioni</p>
+                <p className="text-sm text-gray-400">Vibrazione su azioni</p>
               </div>
               <Switch id="haptics" checked={hapticsEnabled} onCheckedChange={setHapticsEnabled} />
             </div>
@@ -258,13 +261,13 @@ export default function AccountPage() {
         </Card>
 
         {/* Data Management Section */}
-        <Card className="mb-4 p-6">
-          <h2 className="mb-4">Gestione Dati</h2>
+        <Card className="mb-4 border-gray-700 bg-[#2C2C2E] p-5 sm:p-6">
+          <h2 className="mb-4 text-lg font-semibold">Gestione Dati</h2>
           <div className="space-y-3">
             <Button
               onClick={handleExportData}
               variant="outline"
-              className="w-full justify-start bg-transparent"
+              className="w-full justify-start border-gray-700 bg-transparent text-white hover:bg-white/10"
               size="lg"
             >
               <Download className="mr-2 h-5 w-5" aria-hidden="true" />
@@ -272,7 +275,12 @@ export default function AccountPage() {
             </Button>
 
             <label htmlFor="import-file">
-              <Button variant="outline" className="w-full justify-start bg-transparent" size="lg" asChild>
+              <Button
+                variant="outline"
+                className="w-full justify-start border-gray-700 bg-transparent text-white hover:bg-white/10"
+                size="lg"
+                asChild
+              >
                 <span>
                   <Upload className="mr-2 h-5 w-5" aria-hidden="true" />
                   Importa dati (JSON)
@@ -281,7 +289,12 @@ export default function AccountPage() {
               <input id="import-file" type="file" accept=".json" onChange={handleImportData} className="sr-only" />
             </label>
 
-            <Button onClick={handleResetData} variant="destructive" className="w-full justify-start" size="lg">
+            <Button
+              onClick={handleResetData}
+              variant="destructive"
+              className="w-full justify-start bg-red-500/10 text-red-400 hover:bg-red-500/20"
+              size="lg"
+            >
               <Trash2 className="mr-2 h-5 w-5" aria-hidden="true" />
               Elimina tutti i dati
             </Button>
@@ -289,9 +302,9 @@ export default function AccountPage() {
         </Card>
 
         {/* Privacy Section */}
-        <Card className="p-6">
-          <h2 className="mb-4">Privacy</h2>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+        <Card className="border-gray-700 bg-[#2C2C2E] p-5 sm:p-6">
+          <h2 className="mb-4 text-lg font-semibold">Privacy</h2>
+          <p className="text-sm leading-relaxed text-gray-300">
             GymTracker è un'app completamente offline. Tutti i tuoi dati sono salvati localmente sul tuo dispositivo
             tramite IndexedDB. Non vengono inviati a nessun server esterno. Puoi esportare i tuoi dati in qualsiasi
             momento per creare un backup.

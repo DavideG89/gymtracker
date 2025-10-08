@@ -56,22 +56,22 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#1C1C1E] text-white">
-      <div className="mx-auto max-w-4xl px-4 py-6 pb-24">
+      <div className="safe-top mx-auto max-w-4xl px-3 pb-28 pt-6 sm:px-6">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="mb-2 text-5xl font-bold tracking-tight">GymTracker</h1>
-          <p className="text-lg text-gray-300">Il tuo allenamento, sempre con te</p>
+        <div className="mb-8 space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">GymTracker</h1>
+          <p className="text-base text-gray-300 sm:text-lg">Il tuo allenamento, sempre con te</p>
         </div>
 
         {/* Last Workout */}
-        <Card className="mb-6 border-gray-700 bg-[#2C2C2E] p-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0A84FF]/20">
-              <Calendar className="h-6 w-6 text-[#0A84FF]" aria-hidden="true" />
+        <Card className="mb-6 border-gray-700 bg-[#2C2C2E] p-4 sm:p-5">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0A84FF]/20 sm:h-12 sm:w-12">
+              <Calendar className="h-5 w-5 text-[#0A84FF] sm:h-6 sm:w-6" aria-hidden="true" />
             </div>
             <div className="flex-1">
-              <p className="text-sm text-gray-300">Ultimo allenamento</p>
-              <p className="text-lg font-semibold">
+              <p className="text-xs uppercase tracking-wide text-gray-400">Ultimo allenamento</p>
+              <p className="text-base font-semibold sm:text-lg">
                 {lastWorkoutDate ? `${lastWorkoutName} - ${formatDate(lastWorkoutDate)}` : "Nessun allenamento"}
               </p>
             </div>
@@ -107,10 +107,10 @@ export default function HomePage() {
                     aria-pressed={isSelected}
                     aria-label={`Seleziona routine ${routine.name}`}
                   >
-                    <div className="mb-3 flex items-start justify-between">
+                    <div className="mb-3 flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="mb-1 text-xl font-bold">{routine.name}</h3>
-                        <div className="flex flex-wrap gap-2">
+                        <h3 className="mb-1 text-lg font-bold sm:text-xl">{routine.name}</h3>
+                        <div className="flex flex-wrap gap-2 text-sm">
                           <Badge variant="secondary" className="bg-gray-700 text-white">
                             {routine.items.length} esercizi
                           </Badge>
@@ -162,10 +162,10 @@ export default function HomePage() {
 
         {/* Action Buttons */}
         {selectedRoutine && (
-          <div className="mb-6 flex gap-3">
+          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:gap-3">
             <Button
               onClick={handleStartWorkout}
-              className="flex-1 bg-[#34C759] py-6 text-lg font-semibold hover:bg-[#34C759]/90"
+              className="w-full flex-1 bg-[#34C759] py-5 text-base font-semibold hover:bg-[#34C759]/90 sm:py-6 sm:text-lg"
             >
               <Play className="mr-2 h-5 w-5" aria-hidden="true" />
               Avvia Allenamento
@@ -173,7 +173,7 @@ export default function HomePage() {
             <Button
               onClick={() => router.push("/routines")}
               variant="outline"
-              className="h-auto w-14 border-gray-700 bg-transparent py-6"
+              className="h-12 w-full border-gray-700 bg-transparent sm:h-auto sm:w-14 sm:py-6"
               aria-label="Modifica routine"
             >
               <Edit className="h-5 w-5" aria-hidden="true" />
@@ -213,7 +213,7 @@ export default function HomePage() {
           <Button
             onClick={handleResetData}
             variant="outline"
-            className="w-full border-red-900 bg-transparent text-red-500"
+            className="w-full border-red-900 bg-transparent text-red-500 hover:bg-red-500/10"
           >
             Reset Allenamenti
           </Button>

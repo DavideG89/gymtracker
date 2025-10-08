@@ -217,11 +217,11 @@ export function WorkoutPlayer({ routine, exercises }: WorkoutPlayerProps) {
   return (
     <div className="flex min-h-screen flex-col bg-[#1C1C1E] text-white">
       {/* Header */}
-      <div className="border-b border-gray-800 bg-[#2C2C2E] px-4 py-4">
+      <div className="safe-top border-b border-gray-800 bg-[#2C2C2E] px-3 py-4 sm:px-4">
         <div className="mx-auto flex max-w-2xl items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold">{routine.name}</h1>
-            <p className="text-sm text-gray-300">
+            <h1 className="text-lg font-semibold sm:text-xl">{routine.name}</h1>
+            <p className="text-xs text-gray-300 sm:text-sm">
               Esercizio {currentExerciseIndex + 1} di {routine.items.length}
             </p>
           </div>
@@ -229,7 +229,7 @@ export function WorkoutPlayer({ routine, exercises }: WorkoutPlayerProps) {
             size="icon"
             variant="ghost"
             onClick={handleExit}
-            className="h-11 w-11 text-gray-300 hover:text-white"
+            className="h-10 w-10 text-gray-300 hover:text-white sm:h-11 sm:w-11"
             aria-label="Esci dall'allenamento"
           >
             <X className="h-6 w-6" aria-hidden="true" />
@@ -238,9 +238,9 @@ export function WorkoutPlayer({ routine, exercises }: WorkoutPlayerProps) {
       </div>
 
       {/* Progress Bar */}
-      <div className="border-b border-gray-800 bg-[#2C2C2E] px-4 py-3">
+      <div className="border-b border-gray-800 bg-[#2C2C2E] px-3 py-3 sm:px-4">
         <div className="mx-auto max-w-2xl">
-          <div className="mb-2 flex items-center justify-between text-sm">
+          <div className="mb-2 flex items-center justify-between text-xs text-gray-300 sm:text-sm">
             <span className="text-gray-300">Progresso</span>
             <span className="font-semibold text-[#0A84FF]">
               {completedSets} / {totalSets} serie
@@ -255,11 +255,11 @@ export function WorkoutPlayer({ routine, exercises }: WorkoutPlayerProps) {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 px-4 py-8">
+      <div className="flex-1 px-3 py-6 sm:px-4 sm:py-8">
         <div className="mx-auto max-w-2xl space-y-6">
           {/* Exercise Info */}
           <div className="text-center">
-            <h2 className="mb-2 text-4xl font-bold tracking-tight">{currentExercise.name}</h2>
+            <h2 className="mb-2 text-2xl font-bold tracking-tight sm:text-4xl">{currentExercise.name}</h2>
             <div className="flex items-center justify-center gap-2">
               <Badge variant="secondary" className="bg-[#0A84FF] text-white">
                 {currentExercise.muscleGroup}
@@ -271,41 +271,41 @@ export function WorkoutPlayer({ routine, exercises }: WorkoutPlayerProps) {
           </div>
 
           {/* Timer or Stats */}
-          <Card className="border-gray-700 bg-[#2C2C2E] p-8">
+          <Card className="border-gray-700 bg-[#2C2C2E] p-6 sm:p-8">
             {playerState === "REST" ? (
               <div className="text-center">
-                <p className="mb-4 text-lg text-gray-300">Recupero</p>
-                <div className="mb-4 text-7xl font-bold text-[#FF9500]" aria-live="polite" aria-atomic="true">
+                <p className="mb-2 text-sm uppercase tracking-wide text-gray-400">Recupero</p>
+                <div className="mb-4 text-5xl font-bold text-[#FF9500] sm:text-6xl" aria-live="polite" aria-atomic="true">
                   {formatTime(timerSeconds)}
                 </div>
                 <p className="text-sm text-gray-300">Preparati per la prossima serie</p>
               </div>
             ) : currentExercise.unit === "time" && playerState === "WORK" ? (
               <div className="text-center">
-                <p className="mb-4 text-lg text-gray-300">Tempo di lavoro</p>
-                <div className="mb-4 text-7xl font-bold text-[#34C759]" aria-live="polite" aria-atomic="true">
+                <p className="mb-2 text-sm uppercase tracking-wide text-gray-400">Tempo di lavoro</p>
+                <div className="mb-4 text-5xl font-bold text-[#34C759] sm:text-6xl" aria-live="polite" aria-atomic="true">
                   {formatTime(timerSeconds)}
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-6 text-center sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-3 sm:gap-6">
                 {currentExercise.unit === "kgxreps" ? (
                   <>
                     <div>
-                      <p className="mb-2 text-sm text-gray-300">Ripetizioni</p>
-                      <p className="text-4xl font-bold text-white">{currentItem.scheme.reps}</p>
+                      <p className="mb-1 text-sm text-gray-300">Ripetizioni</p>
+                      <p className="text-3xl font-bold text-white sm:text-4xl">{currentItem.scheme.reps}</p>
                     </div>
                     {currentItem.scheme.kg !== undefined && currentItem.scheme.kg > 0 && (
                       <div>
-                        <p className="mb-2 text-sm text-gray-300">Peso</p>
-                        <p className="text-4xl font-bold text-white">{currentItem.scheme.kg} kg</p>
+                        <p className="mb-1 text-sm text-gray-300">Peso</p>
+                        <p className="text-3xl font-bold text-white sm:text-4xl">{currentItem.scheme.kg} kg</p>
                       </div>
                     )}
                   </>
                 ) : null}
                 <div>
-                  <p className="mb-2 text-sm text-gray-300">Recupero</p>
-                  <p className="text-4xl font-bold text-white">{currentItem.scheme.restSec}s</p>
+                  <p className="mb-1 text-sm text-gray-300">Recupero</p>
+                  <p className="text-3xl font-bold text-white sm:text-4xl">{currentItem.scheme.restSec}s</p>
                 </div>
               </div>
             )}
@@ -314,14 +314,14 @@ export function WorkoutPlayer({ routine, exercises }: WorkoutPlayerProps) {
       </div>
 
       {/* Controls */}
-      <div className="sticky bottom-0 border-t border-gray-800 bg-[#2C2C2E] px-4 py-6">
-        <div className="mx-auto flex max-w-2xl items-center justify-center gap-4">
+      <div className="sticky bottom-0 border-t border-gray-800 bg-[#2C2C2E] px-3 py-5 sm:px-4 sm:py-6">
+        <div className="mx-auto flex max-w-2xl items-center justify-center gap-3 sm:gap-4">
           {/* Start/Pause (only for time-based or during rest) */}
           {(currentExercise.unit === "time" || playerState === "REST") && (
             <Button
               size="lg"
               onClick={handleStartPause}
-              className="h-14 w-14 rounded-full bg-[#0A84FF] hover:bg-[#0A84FF]/90"
+              className="h-12 w-12 rounded-full bg-[#0A84FF] hover:bg-[#0A84FF]/90 sm:h-14 sm:w-14"
               aria-label={isTimerRunning ? "Pausa" : "Avvia timer"}
             >
               {isTimerRunning ? (
@@ -337,7 +337,7 @@ export function WorkoutPlayer({ routine, exercises }: WorkoutPlayerProps) {
             <Button
               size="lg"
               onClick={handleDone}
-              className="flex-1 bg-[#34C759] text-lg font-semibold hover:bg-[#34C759]/90"
+              className="flex-1 bg-[#34C759] text-base font-semibold hover:bg-[#34C759]/90 sm:text-lg"
               aria-label="Segna serie come completata"
             >
               <CheckCircle2 className="mr-2 h-5 w-5" aria-hidden="true" />
@@ -350,7 +350,7 @@ export function WorkoutPlayer({ routine, exercises }: WorkoutPlayerProps) {
             size="lg"
             variant="outline"
             onClick={handleSkip}
-            className="h-14 w-14 border-gray-700 bg-transparent"
+            className="h-12 w-12 border-gray-700 bg-transparent sm:h-14 sm:w-14"
             aria-label="Salta esercizio"
           >
             <SkipForward className="h-5 w-5" aria-hidden="true" />

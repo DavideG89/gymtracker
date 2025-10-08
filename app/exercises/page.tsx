@@ -42,17 +42,17 @@ export default function ExercisesPage() {
 
   return (
     <div className="min-h-screen bg-[#1C1C1E] text-white">
-      <div className="mx-auto max-w-4xl px-4 py-6 pb-24">
+      <div className="safe-top mx-auto max-w-4xl px-3 pb-28 pt-6 sm:px-6">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="mb-2 text-4xl font-bold tracking-tight">Libreria Esercizi</h1>
-          <p className="text-lg text-gray-300">Gestisci i tuoi esercizi personalizzati</p>
+        <div className="mb-8 space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Libreria Esercizi</h1>
+          <p className="text-base text-gray-300 sm:text-lg">Gestisci i tuoi esercizi personalizzati</p>
         </div>
 
         {/* Filter and Add */}
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Select value={filterMuscle} onValueChange={setFilterMuscle}>
-            <SelectTrigger className="w-full border-gray-700 bg-[#2C2C2E] sm:w-[200px]">
+            <SelectTrigger className="h-12 w-full border-gray-700 bg-[#2C2C2E] sm:h-[46px] sm:w-[200px]">
               <SelectValue placeholder="Filtra per gruppo" />
             </SelectTrigger>
             <SelectContent>
@@ -67,7 +67,7 @@ export default function ExercisesPage() {
 
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
-              <Button className="bg-[#0A84FF] hover:bg-[#0A84FF]/90">
+              <Button className="h-12 bg-[#0A84FF] hover:bg-[#0A84FF]/90 sm:h-[46px]">
                 <Plus className="mr-2 h-4 w-4" />
                 Nuovo Esercizio
               </Button>
@@ -100,7 +100,7 @@ export default function ExercisesPage() {
             </div>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {filteredExercises?.map((exercise) => (
               <ExerciseCard
                 key={exercise.id}
